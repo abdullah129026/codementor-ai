@@ -1,0 +1,33 @@
+/* CodeMentor AI design tokens, from the design copy (17 Dec 2026).
+   Dark first, warm charcoal and amber. Inter UI, JetBrains Mono code. No gradients.
+   Amber is evidence and the one primary action, never decoration. */
+:root{
+  --bg:#12100D; --surface:#1A1712; --raised:#242019; --overlay:#2B261D;
+  --line:#2E2A23; --line-strong:#403A2F;
+  --text:#F0EAE0; --muted:#B8AE9D; --faint:#948B7A;
+  --amber:#E8A33D; --amber-hover:#F0B355; --amber-ink:#2A1A04;
+  --amber-soft:#2E2110; --amber-line:#4D3816;
+  --green:#7FB069; --green-soft:#1C2A16; --green-line:#35502A;
+  --red:#E88B7D; --red-solid:#C24B3A; --red-soft:#331D18; --red-line:#5C3229;
+  --info:#7FA8C9; --info-soft:#1A2631;
+  --code-bg:#0D0B09; --code-text:#E8E0D0; --code-dim:#8A8172;
+  --focus:#E8A33D;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -24px rgba(0,0,0,.7);
+  --radius:12px; --radius-sm:8px; --radius-lg:16px;
+  --font:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#FAF7F2; --surface:#FFFFFF; --raised:#F5F1EA; --overlay:#FFFFFF;
+  --line:#E3DCCF; --line-strong:#CFC6B4;
+  --text:#1F1B14; --muted:#5C5546; --faint:#6E6655;
+  --amber:#E8A33D; --amber-hover:#D9942E; --amber-ink:#2A1A04;
+  --amber-soft:#FDF0D9; --amber-line:#EAD9B8;
+  --green:#3E6B2F; --green-soft:#E6F0DF; --green-line:#C4D8B4;
+  --red:#B3402F; --red-solid:#B3402F; --red-soft:#FBEAE8; --red-line:#EFC4BC;
+  --info:#33658C; --info-soft:#E3EDF5;
+  --code-bg:#171410; --code-text:#E8E0D0; --code-dim:#8A8172;
+  --focus:#8A5A10;
+  color-scheme:light;
+}
