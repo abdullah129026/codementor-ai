@@ -28,10 +28,10 @@ naming the cap. Hard caps and credits both apply, whichever hits first.
 ## Implemented
 
 - `GET /health` returns `{"status": "ok", "service": "codementor-api", "version": "v1"}`.
+- Auth (Day 2): `POST /v1/auth/signup` (201), `POST /v1/auth/login`, `POST /v1/auth/logout` (204, revokes session), `GET /v1/auth/me`. Opaque session token: httpOnly cookie for web, `Authorization: Bearer` for mobile, same server-side session row, stored hashed, 30-day expiry. Signup and login return `{user, allowance, token}`; plan starts `free` and cannot be set from client input. Duplicate email is 409; wrong password and unknown email return the same generic 401.
 
 ## Planned surface (built on the plan day named, contract fixed now)
 
-- Auth, Day 2: `POST /v1/auth/signup`, `POST /v1/auth/login`, `POST /v1/auth/logout`, `GET /v1/auth/me`
 - Repositories, Day 5: `POST /v1/repositories` (202, ingestion job), `GET /v1/repositories`,
   `GET /v1/repositories/{id}`, `DELETE /v1/repositories/{id}`. Public GitHub URLs only,
   index pinned to a commit SHA, no GitHub credentials stored.
