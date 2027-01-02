@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "../tokens.css";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-foreground: var(--text);
+  --color-muted-foreground: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--amber);
+  --color-primary-hover: var(--amber-hover);
+  --color-primary-foreground: var(--amber-ink);
+  --color-primary-soft: var(--amber-soft);
+  --color-primary-line: var(--amber-line);
+  --color-destructive: var(--red);
+  --color-destructive-soft: var(--red-soft);
+  --color-destructive-line: var(--red-line);
+  --color-success: var(--green);
+  --color-success-soft: var(--green-soft);
+  --color-success-line: var(--green-line);
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Micro-interactions, selected per moment, all under 200ms in the app shell:
+   drawn underline on nav hover, soft shake on form error, skeleton pulse,
+   page slide on route entry. No fade pasted on everything. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 100%;
+  bottom: 6px;
+  height: 2px;
+  background: var(--amber);
+  transition: right 160ms ease;
+}
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  right: 12px;
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-3px); }
+  40%, 60% { transform: translateX(3px); }
+}
+.shake { animation: shake 320ms ease; }
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.slide-in { animation: slide-in 180ms ease both; }
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.skeleton { animation: skeleton-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .shake, .slide-in, .skeleton { animation: none; }
+  .nav-link::after { transition: none; }
+}

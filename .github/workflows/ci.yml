@@ -21,13 +21,39 @@ jobs:
       - run: pip install -r backend/requirements-dev.txt
       - run: python -m pytest -q
         working-directory: backend
-  web-placeholder:
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+        working-directory: apps/web
       - name: Design tokens present, no gradients
         run: |
           grep -q -- "--amber:#E8A33D" apps/web/tokens.css
           grep -q -- "--bg:#12100D" apps/web/tokens.css
-          ! grep -ri "gradient(" apps/web/
+          ! grep -ri "gradient(" apps/web/src apps/web/tokens.css
           test -f docs/api-contract.md
+      - run: npm run typecheck
+        working-directory: apps/web
+      - run: npm run build
+        working-directory: apps/web
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: npm run typecheck
+        working-directory: apps/mobile
+      - run: npx expo export --platform web
+        working-directory: apps/mobile

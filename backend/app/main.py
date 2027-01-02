@@ -2,6 +2,7 @@ import os
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -22,6 +23,19 @@ def create_app(database_url: str | None = None) -> FastAPI:
     # to Neon Postgres. Same models both ways.
     app.state.session_factory = make_session_factory(
         database_url or os.getenv("DATABASE_URL", "sqlite:///./codementor.db")
+    )
+    # Web (cookie) and Expo web origins only; native mobile sends no Origin.
+    # Production sets CORS_ORIGINS to the deployed web origin, never "*"
+    # because credentials are allowed.
+    origins = os.getenv(
+        "CORS_ORIGINS", "http://localhost:3000,http://localhost:8081"
+    ).split(",")
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[o.strip() for o in origins if o.strip()],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
 
     @app.exception_handler(StarletteHTTPException)

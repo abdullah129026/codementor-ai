@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "CodeMentor AI",
+    "slug": "codementor-ai",
+    "scheme": "codementor",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#12100D",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "codes.fluxyai.codementor" },
+    "android": { "package": "codes.fluxyai.codementor" },
+    "web": { "bundler": "metro" },
+    "plugins": ["expo-secure-store"]
+  }
+}

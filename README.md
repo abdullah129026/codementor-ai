@@ -12,8 +12,8 @@ no marketing pages until the product works and a real demo video exists.
 ## Stack
 
 - Backend: FastAPI (`backend/`), one `/v1` API for web and mobile, contract in `docs/api-contract.md`
-- Web: React 19, TanStack Start, Tailwind, shadcn/ui restyled to the design tokens (`apps/web/`, shell Day 3)
-- Mobile: Expo, thin client over the same API (`apps/mobile/`, shell Day 3)
+- Web: React 19, TanStack Start, Tailwind, shadcn/ui restyled to the design tokens (`apps/web/`, shell landed Day 3)
+- Mobile: Expo, thin client over the same API (`apps/mobile/`, shell landed Day 3)
 - Data: Postgres (Neon free in production), Qdrant vectors plus BM25, Docker sandbox behind a provider seam
 - Hosting at zero cost: Vercel web, Render backend, Neon database, Qdrant managed free
 
@@ -22,8 +22,10 @@ no marketing pages until the product works and a real demo video exists.
 ```bash
 docker compose up -d          # Postgres and Qdrant
 cd backend && pip install -r requirements-dev.txt
-uvicorn app.main:app --reload # http://localhost:8000/health
+COOKIE_SECURE=0 uvicorn app.main:app --reload # http://localhost:8000/health
 python -m pytest -q
+cd ../apps/web && npm install && npm run dev   # http://localhost:3000
+cd ../apps/mobile && npm install && npm start  # Expo, same account as web
 ```
 
 ## Rules the code keeps
